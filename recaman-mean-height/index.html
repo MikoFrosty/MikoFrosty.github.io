@@ -16,7 +16,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],proc
 <body>
 <main>
 <h1>Mean-Height Coordinates, Divergence, and Collision Locality in Recamán's Sequence</h1>
-<div class="meta"><strong>Brandon Mikowski</strong> — Independent researcher<br><strong>September 4, 2026</strong><br><strong>Updated October 7, 2026</strong><br><strong>Preprint — not peer reviewed</strong></div>
+<div class="meta"><strong>Brandon Mikowski</strong> — Independent researcher<br><strong>September 4, 2026</strong><br><strong>Updated December 6, 2026</strong><br><strong>Preprint — not peer reviewed</strong></div>
 
 <h2>Abstract</h2>
 <p>Recamán's sequence remains one of the best-known examples of a simple deterministic recurrence whose global behavior is poorly understood. In 2026 Benjamin Chaffin extended the computation beyond \(10^{612}\) terms, with 852655 still the smallest missing value. This preprint introduces a coordinate system based on the signed step height \(H_n\) and its running mean \(M_n\). It proves that both \(H_n\) and the Recamán values \(a_n\) tend to infinity; expresses the quotient and remainder in \(a_n=nq_n+r_n\) directly in terms of \(H_n\) and \(M_n\); identifies the classical remainder segments with integer crossings of \(M_n\); derives a collision-locality theorem; proves that every same-segment blocker at the critical quotient level \(q=2\) is an index-independent algebraic blocker; and proves that whenever the current least missing value is first attained, its height is never attained again. It further introduces a free-fall landing coordinate \(L_n=r_n-\binom{q_n+1}{2}\), proves its exact transition law, and derives interval-creation and blocker-renewal formulas for the alternating “ping-pong” regimes used in large computations. The results sharply constrain a hypothetical future hit of 852655 but do not resolve the coverage problem.</p>
@@ -25,10 +25,12 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],proc
 <h2>Scope, prior work, and verification status</h2>
 <p>The references below place this note within the existing study of Recamán's sequence, related recurrences, computational behavior, and height-type statistics. This paper does <strong>not</strong> claim to resolve the central coverage problem. Its contribution is a reformulation built from the running mean of the signed step height and the exact quotient-remainder coordinates that follow from it.</p>
 <p>To the author's knowledge, after review of the sources cited here, the mean-height coordinate representation, the collision-locality theorem, the same-segment \(q=2\) universality theorem, the terminal-height theorem, and the free-fall/local-renewal formulation have not previously appeared in this form. This is a provisional novelty claim, not a claim of exhaustive literature priority; corrections and prior references are welcome.</p>
-<p><strong>Proof status.</strong> The statements in Sections 2–6 and 9 are presented as deductive results with proofs in the text. Their validity is intended to rest on those proofs, not on finite computation.</p>
-<p><strong>Computational status.</strong> Section 8 reports an exact-integer audit of the first \(10^6\) terms. It is used to check indexing, implementation consistency, and the occurrence of finite patterns. It is not substituted for proof of any theorem.</p>
+<p><strong>Proof status.</strong> The formal statements in Sections 2–6 and 9 are presented as deductive results, except where a data-dependent step is explicitly identified. Their validity is intended to rest on those proofs, not on finite computation.</p>
+<p><strong>Computational status.</strong> Section 9 also reports gateway audits through 30 million terms. Section 8 reports an exact-integer audit of the first \(10^6\) terms. It is used to check indexing, implementation consistency, and the occurrence of finite patterns. It is not substituted for proof of any theorem.</p>
 <p><strong>Open status.</strong> Section 7 gives conditional restrictions on a hypothetical future hit of 852655. Those restrictions do not prove that 852655 occurs, that it is permanently missing, or that Recamán's sequence is a permutation.</p>
 <p class="note">No theorem in this preprint has yet been independently peer reviewed or formally verified in a proof assistant.</p>
+
+<p><strong>December comparisons and revision.</strong> Chardine [8] studies the same signed-step height (his balance \(\beta_n=H_n\)); his collision layer zero is the \(S=1\) case of Theorem 4.1. He uses a high-altitude walk game and a Lean-verified finite search to establish \(\limsup a_n/n^2\le1/14\). That is an upper growth bound, not a coverage or permanent-omission result. This revision relates his collision layers to the mature-hole gateway, incorporates the six-step low-landing recovery reported in [9], and distinguishes the deductive results from the finite audits.</p>
 
 <h2>1. Definition</h2>
 <p>Let \(a_0=0\). For \(n\ge1\),</p>
@@ -598,14 +600,14 @@ a_{K-2}=2K+g-1=2(K-2)+(g+3),
 <p>For \(g=852655\), \(852656\) first occurs at index \(246755\), long before Chaffin's \(10^{612}\)-term horizon. Thus every hypothetical post-cutoff hit of 852655 must pass through the \(q=2\) gate described above.</p>
 
 <h3>Theorem 9.10 — How old a \(q=2\) gateway blocker must be</h3>
-<p>Assume \(g\) is missing and that the full interval</p>
+<p>Assume \(g\) is missing at a \(q=2\), \(L=g\) gateway at index \(N\). Suppose the proposed subtraction is blocked by an earlier term \(a_j\), and put \(\ell=N-j\). For the same-segment conclusion below, assume additionally that all values in</p>
 <div class="math">\[
 [g+1,g+W]
 \]</div>
-<p>was already occupied before a \(q=2\), \(L=g\) gateway state at index \(N\). Suppose the proposed subtraction is blocked by an earlier term \(a_j\), and put \(\ell=N-j\).</p>
+<p>had already been visited before index \(j\), not merely before \(N\).</p>
 <p>If \(j\) lies in the same mean-height segment as \(N\), then the blocker is universal by Theorem 5.1, and</p>
 <div class="math">\[\boxed{\ell\ge W.}\]</div>
-<p>Combined with Corollary 4.3, its lag must in fact be the least integer at least \(W\) that is congruent to \(3\pmod4\).</p>
+<p>Together with Corollary 4.3, this means \(\ell\ge W\) and \(\ell\equiv3\pmod4\); the least integer satisfying both is a lower bound, not a required equality.</p>
 <p>If \(j\) lies in an earlier mean-height segment, then either</p>
 <div class="math">\[
 \boxed{
@@ -646,7 +648,7 @@ N+g+2=a_j\ge2j=2(N-\ell),
 <div class="math">\[
 W=930057-852655=77402.
 \]</div>
-<p>Hence the elementary corridor argument already forces any same-segment future blocker of the \(q=2\) gateway to have universal-blocker lag at least</p>
+<p>Hence a same-segment blocker of a future \(q=2\) gateway whose witness index follows the occupation of the entire corridor has lag at least</p>
 <div class="math">\[\boxed{77403}\]</div>
 <p>The following count strengthens this substantially when the whole blocker lies after a computation horizon whose remaining holes are known.</p>
 
@@ -800,10 +802,57 @@ j_0+A-g-1\ \le N\le\ j_0+A+t-g-2,
 <p>During a complete \(UD\) cycle from the lower state, the lower value decreases by one and the index increases by two. Thus \(a_{j_0+2k}=A-k\), giving \(S_{j_0+2k}=j_0+A+k\). The associated forced additions visit all integers in \([j_0+A+1,j_0+A+t]\). Rewriting \(N+g+2\) as an element of that interval gives the displayed gateway-time window. ∎</p>
 <p>This theorem supplies a concrete sufficient <strong>history-dependent</strong> certificate; it does not assert that all gateways lie inside these windows. Proving such coverage for a specified mature hole—or incorporating the other sources of old blockers—is a possible route to the global renewal theorem.</p>
 
+<h3>Proposition 9.16 — Six-step recovery of the landing phase</h3>
+
+<p>Suppose a subtraction at index \(T\) first attains \(g\), with \(T&gt;g&gt;9\), and \(g-1\) was already visited before \(T\). Put</p>
+<div class="math">\[
+X=g+2T+2,\qquad Y=g+T-3.
+\]</div>
+<p>The subtraction proposed at step \(T+6\) is \(g-9\) if and only if both \(X\) and \(Y\) were unvisited before \(T\). The sequence takes that subtraction if and only if \(g-9\) was also unvisited before \(T\).</p>
+
+<p class="proof"><strong>Proof.</strong> The first three steps after \(T\) are additions: their proposed targets are \(g-(T+1)&lt;0\), \(g-1\), and \(g+T=a_{T-1}\). Thus \(a_{T+3}=g+3T+6\). If the next two moves are subtractions, their targets are \(X\) and \(Y\), and the subsequent offer is \(g-9\). All three targets are distinct from the values actually taken from \(T\) up to the respective offers. In particular, \(T&gt;g\) ensures the three forced additions are above \(g-9\), \(Y&gt;g\), and \(X\) and \(Y\) are distinct from those additions. The first two subtractions therefore occur exactly when \(X\) and \(Y\) were unvisited before \(T\). If either move is an addition, the value at \(T+5\) is strictly larger than on the two-subtraction path, so the next offer cannot equal \(g-9\). ∎</p>
+
+<p><strong>Relation to the landing coordinate.</strong> At \(T+3\), the quotient is \(3\) and the remainder is \(g-3\), so the free-fall coordinate is \(L_{T+3}=g-9\). When the two high targets are open, both subtractions preserve this landing coordinate and the path re-offers \(g-9\) at time \(T+6\), on the same stride-three phase: \(2(g-9)+3(T+6)=2g+3T\). Re-offering a value and visiting it for the first time are different events. The six-step recovery was reported by u/ojju and the Spiral project on December 6, 2026 [9]; this proposition gives a direct recurrence proof and expresses it in the present coordinates.</p>
+
+<h3>Proposition 9.17 — Exact path-area deficit for short cross-segment blockers</h3>
+
+<p>Use the hypotheses of Theorem 9.13 and let \(d=c_N-c_j\). For the suffix from \(j\) to \(N\), let \(I\) be the number of ordered pairs in which a down-step comes before an up-step. Then</p>
+<div class="math">\[
+\boxed{8I=(\ell+d+1)^2-4Nd-2d^2-6d.}
+\]</div>
+<p>In particular, if also \(\ell&lt;\sqrt{8N+20}-3\), then \(d=1\) by Theorem 9.13, and \(\ell=2h\) is even. This case requires</p>
+<div class="math">\[
+\boxed{2I=(h+1)^2-N-2,\qquad h\equiv N+1\pmod 2.}
+\]</div>
+
+<p class="proof"><strong>Proof.</strong> The short-lag hypothesis gives \(q_j=1\), so the height difference is \(S=H_N-H_j=d+1\). Write \(p_k=H_{j+k}-H_j\). Summation by parts in Theorem 4.1 gives \(A:=\sum_{k=0}^{\ell-1}p_k=Nd-1\). The word with all up-steps before all down-steps has maximum area</p>
+<div class="math">\[
+A_{\max}=\frac{\ell^2+2\ell S-S^2-2S}{4}.
+\]</div>
+<p>An adjacent \(DU\) replaced by \(UD\) increases the area by two. Sorting the word requires exactly \(I\) such swaps, so \(A=A_{\max}-2I\). Substituting \(S=d+1\) proves the formula; with \(d=1\), parity gives the stated congruence. ∎</p>
+
+<p><strong>A constraint on near-minimum witnesses.</strong> Fix \(B\ge0\). If \(d=1\) and \(\ell\le 2\sqrt N+B\), the identity gives \(I=O_B(h)\). Every down-step in the first \(\lfloor h/2\rfloor\) positions precedes at least \(h+1-\lfloor h/2\rfloor\) up-steps. Hence that initial portion contains only \(O_B(1)\) down-steps and therefore contains a consecutive run of \(\Omega_B(\sqrt N)\) up-steps. For such a run starting at \(m\ge1\), the third and each subsequent proposed target equals \(a_{m+t-2}-1\) at step \(m+t\), \(t\ge3\). This lies strictly between two consecutive values of the rising run, and is positive. Each such target must therefore have been visited before the run began. The exact deficit identity is a necessary test on symbolic words, not a proof that any particular short blocker is realizable. The collision layer \(H_N-H_j-1\) in Chardine's terminology [8] equals \(d\) for this short gateway branch.</p>
+
+<h3>Computational supplement — Recovery offers and landing shadows</h3>
+
+<p>An exact-integer audit through \(3{,}000{,}000\) steps found 1,011 low first hits satisfying the hypotheses of Proposition 9.16 for which the six-step outcome lay within the audit. Of those, 115 re-offered \(g-9\), and six took it. The two-target condition agreed with the actual offer in all 1,011 cases.</p>
+
+<p>For a separate audit of Theorem 9.15, count all \(q=2,L=g\) states where \(g\ge0\) is still missing and \(g+1\) has already appeared. A blocked gateway has a landing shadow if its subtraction target was previously visited by an addition from a quotient-zero state. The two index ranges gave:</p>
+
+<table>
+<thead><tr><th scope="col">Gateway index range</th><th scope="col">Candidate gateways</th><th scope="col">Blocked</th><th scope="col">With a landing shadow</th></tr></thead>
+<tbody>
+<tr><td>1 to 3,000,000</td><td>522</td><td>272</td><td>246</td></tr>
+<tr><td>3,000,001 to 30,000,000</td><td>1,054</td><td>565</td><td>520</td></tr>
+</tbody>
+</table>
+
+<p>The two audits use all eligible values, not just 852655. They do not establish that the recovery phase persists indefinitely or that all future gateways are covered. The source is <a href="verify_gateway_audits.cpp">verify_gateway_audits.cpp</a>.</p>
+
 <h3>Consequence for the renewal problem</h3>
 <p>The global obstruction can now be stated in two equivalent ways.</p>
-<p>At an arbitrary exact threshold \((Q,L=g)\), protection is a finite triangular-ladder certificate. But once \(g+1\) is known to have occurred, every actual future hit must ultimately pass through the single \(q=2\) gateway of Theorem 9.9. Thus permanent omission of a specific mature hole \(g\) is equivalent to perpetual blocking of all later \(q=2,L=g\) states.</p>
-<p>For 852655, the surviving blocker mechanisms are now narrower still. A same-segment blocker wholly beyond the known horizon must either extend beyond the entire \(2^{32}\) hole dataset, with lag exceeding \(4.294\times10^9\), or a cross-segment blocker must reach far back according to Theorem 9.10. This still does not prove that the gateway is always blocked—or that an exact gateway ever occurs—but it excludes one class of <em>possible blockers</em> if the gateway occurs. Importantly, excluding blockers makes a gateway <strong>more dangerous</strong>, not less: to prove omission one must show that the gateway never occurs or that some blocker necessarily exists.</p>
+<p>At an arbitrary exact threshold \((Q,L=g)\), protection is a finite triangular-ladder certificate. For a mature hole \(g\) still missing beyond the boundary and index conditions of Theorem 9.9, any future first hit must pass through its \(q=2\) gateway. Thus permanent omission of such a hole is equivalent to the absence of any later unblocked \(q=2,L=g\) gateway.</p>
+<p>For 852655, Corollary 9.12 constrains the lag of a same-segment blocker beginning after the known horizon; it does not exclude a witness from before that horizon. Cross-segment blockers obey the lag bounds of Theorems 9.10 and 9.13, with the exact short-lag filter in Proposition 9.17. This still does not prove that the gateway is always blocked—or that an exact gateway ever occurs—but it excludes one class of <em>possible blockers</em> if the gateway occurs. Importantly, excluding blockers makes a gateway <strong>more dangerous</strong>, not less: to prove omission one must show that the gateway never occurs or that some blocker necessarily exists.</p>
 
 <h2>10. Open problems</h2>
 <ol>
@@ -823,6 +872,8 @@ j_0+A-g-1\ \le N\le\ j_0+A+t-g-2,
 <li>B. Chaffin, <em>The Recamán Sequence</em>, computational project page, 2026. <a href="https://benchaffin.com/recaman/recaman.html">benchaffin.com/recaman/recaman.html</a></li>
 <li>B. Chaffin, <em>Holes less than 2^32 after 10^612 terms</em>, data file, 2026. <a href="https://benchaffin.com/recaman/rec-holes-2_32.txt">data file</a></li>
 <li>OEIS A005132, A064228, A064289, A064293, A064294, A064492, A065051, A065052, A393814, A393815. <a href="https://oeis.org/A005132">oeis.org/A005132</a></li>
+<li>C. Chardine, <em>Recamán’s sequence at high altitude</em>, December 2026. <a href="https://arxiv.org/abs/2612.03291">arXiv:2612.03291</a></li>
+<li>u/ojju (Spiral project), <em>Exploring why Recamán’s sequence returns to missed numbers</em>, December 6, 2026. <a href="https://www.reddit.com/r/visualizedmath/comments/1ye434f/exploring_why_recamans_sequence_returns_to_missed/">Public research note</a>.</li>
 </ol>
 
 <h2>Disclosure</h2>
