@@ -1149,6 +1149,8 @@ N+g+2=a_j\ge2j=2(N-\ell),
 
 which rearranges to the second lower bound. ∎
 
+**Why the earlier cutoff is necessary.** At \(N=35\), \(a_{35}=78\) gives a gateway for \(g=5\), and \(a_{24}=42\) blocks its next subtraction. The two indices have the same segment parameter \(c_{24}=c_{35}=5\), and the lag is \(11\). All of \([6,18]\) had occurred by the gateway, but \(17,16,15,14\) first appeared inside the suffix, at indices \(25,27,29,31\), respectively. Taking \(W=13\) therefore refutes the earlier wording with occupation required only before the gateway.
+
 For the known corridor above 852655,
 
 \[
