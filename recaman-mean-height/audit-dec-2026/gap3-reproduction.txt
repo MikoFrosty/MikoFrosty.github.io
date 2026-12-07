@@ -1,0 +1,24 @@
+Recamán, December 7, 2026: three-segment counterexample in Appendix A.
+Run from the directory with these sources and checkpoints.txt.
+
+  for src in anchor_depth_scan anchor_origin_scan break_dynamic_h; do
+    c++ -std=c++17 -O3 -Wall -Wextra -Wpedantic "$src.cpp" -o "$src"
+  done
+
+Replay the counterexample directly (no need to rerun the full search):
+  ./break_dynamic_h 102481003385944 32740442 32631887 0 102481003458318
+
+The zero argument asks the replayer to find the first as-yet-unseen
+same-residue integer above 32631887. The expected result is in
+gap3-anchored-escape.txt. corridor=0 means some other residue was unfilled;
+the calculation of h verifies that the required stride-three lane was filled.
+
+Reproduce the targeted search and verify the ancestral anchor source:
+  ./anchor_depth_scan 1000000000000000 checkpoints.txt > depth.txt
+  ./anchor_origin_scan depth.txt checkpoints.txt > origins.csv
+  grep '^102481001840060,' origins.csv
+
+This is a targeted search within the existing computation horizon, not an
+extension of the published global occurrence record. The 10^15 run can
+require roughly a gigabyte of RAM. Interval arithmetic operates on signed
+64-bit integers; use a C++17 compiler.
