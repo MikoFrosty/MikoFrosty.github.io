@@ -1,0 +1,54 @@
+double_D 1133180 potential 927514
+double_D 1153094 potential 907519
+double_D 1179758 potential 880849
+double_D 1193988 potential 866614
+double_D 2543775 potential 930031
+double_D 2544247 potential 929557
+double_D 2553605 potential 918154
+double_D 2557711 potential 914047
+double_D 2596509 potential 874462
+double_D 2604385 potential 865756
+double_D 2607577 potential 862486
+double_D 5183006 potential 929467
+double_D 5231594 potential 868315
+double_D 5232820 potential 867088
+double_D 5234960 potential 864220
+double_D 5235350 potential 863827
+double_D 5235440 potential 863716
+double_D 5238436 potential 859702
+double_D 9776971 potential 893575
+double_D 9777533 potential 891886
+double_D 9789231 potential 864577
+double_D 9790455 potential 861439
+double_D 17903784 potential 909250
+double_D 31728811 potential 871387
+double_D 31730573 potential 867862
+double_D 57530194 potential 913999
+double_D 172948236 potential 924946
+double_D 172952624 potential 916168
+double_D 172965002 potential 890899
+double_D 2788694467 potential 928381
+double_D 4910316780 potential 921346
+double_D 13807753972 potential 906562
+double_D 65854098633 potential 905368
+double_D 65854114925 potential 880930
+double_D 65854117403 potential 877213
+double_D 65854117979 potential 876349
+double_D 188470707911 potential 861517
+double_D 3883017786753 potential 883528
+double_D 3883017801295 potential 854443
+band visits 46848 first_D 14020 second_D 39 latest 3883017802363 latest_through_1e12 872467343930 corridor_seen_by_boundary 3883017802360 corridor_first_complete 3883017802360 corridor_last_value 852850 band_after_boundary 1 first_D_after_boundary 0 double_D_after_boundary 0
+end 4000000000000 value 15760162526120 blocks 1941904 batched 3999995878226 singleton 4121774 intervals 1680491 maximum_block 6497460286 literal 0 checkpoints 51
+hole 4 first 131 neighbor 129 gateways 0
+hole 5 first 129 neighbor 3 gateways 2 35:L:blocked 127:H:open
+hole 19 first 99734 neighbor 7 gateways 1 99732:H:open
+hole 61 first 181653 neighbor 19 gateways 2 99708:L:blocked 181651:H:open
+hole 111 first 770 neighbor 768 gateways 0
+hole 879 first 328002 neighbor 767 gateways 2 4527:L:blocked 328000:H:open
+hole 2405 first 2789149734 neighbor -1 gateways 0
+hole 1814 first 13808214835 neighbor 453 gateways 1 13808214833:H:open
+hole 1355 first 325374625245 neighbor 464 gateways 2 1740:L:blocked 325374625243:H:open
+hole 2406 first -1 neighbor 757 gateways 0
+hole 964419 first -1 neighbor -1 gateways 0
+hole 852655 first -1 neighbor 246755 gateways 1 1609775247:L:blocked
+hole 930058 first -1 neighbor 290529 gateways 0

@@ -7,12 +7,12 @@ title: "Mean-Height Coordinates, Divergence, and Collision Locality in Recamán'
 
 **Brandon Mikowski** — Independent researcher  
 **September 4, 2026**  
-**Updated December 6, 2026**  
+**Updated December 7, 2026**  
 **Preprint — not peer reviewed**
 
 ## Abstract
 
-Recamán's sequence remains one of the best-known examples of a simple deterministic recurrence whose global behavior is poorly understood. In 2026 Benjamin Chaffin extended the computation beyond \(10^{612}\) terms, with 852655 still the smallest missing value. This preprint introduces a coordinate system based on the signed step height \(H_n\) and its running mean \(M_n\). It proves that both \(H_n\) and the Recamán values \(a_n\) tend to infinity; expresses the quotient and remainder in \(a_n=nq_n+r_n\) directly in terms of \(H_n\) and \(M_n\); identifies the classical remainder segments with integer crossings of \(M_n\); derives a collision-locality theorem; proves that every same-segment blocker at the critical quotient level \(q=2\) is an index-independent algebraic blocker; and proves that whenever the current least missing value is first attained, its height is never attained again. It further introduces a free-fall landing coordinate \(L_n=r_n-\binom{q_n+1}{2}\), proves its exact transition law, and derives interval-creation and blocker-renewal formulas for the alternating “ping-pong” regimes used in large computations. The results sharply constrain a hypothetical future hit of 852655 but do not resolve the coverage problem.
+Recamán's sequence remains one of the best-known examples of a simple deterministic recurrence whose global behavior is poorly understood. In 2026 Benjamin Chaffin extended the computation beyond \(10^{612}\) terms, with 852655 still the smallest missing value. This preprint introduces a coordinate system based on the signed step height \(H_n\) and its running mean \(M_n\). It proves that both \(H_n\) and the Recamán values \(a_n\) tend to infinity; expresses the quotient and remainder in \(a_n=nq_n+r_n\) directly in terms of \(H_n\) and \(M_n\); identifies the classical remainder segments with integer crossings of \(M_n\); derives a collision-locality theorem; proves that every same-segment blocker at the critical quotient level \(q=2\) is an index-independent algebraic blocker; and proves that whenever the current least missing value is first attained, its height is never attained again. It further introduces a free-fall landing coordinate \(L_n=r_n-\binom{q_n+1}{2}\), proves its exact transition law, and derives interval-creation and blocker-renewal formulas for the alternating “ping-pong” regimes used in large computations. A two-hole theorem bounds the landing parameters for a hypothetical first hit, and an exact test at the last high of an alternating run includes all descending approaches. A separate finite audit illustrates the obstructions without resolving coverage.
 
 **Keywords:** Recamán sequence; integer sequences; greedy recurrences; quotient-remainder dynamics; computational number theory.
 
@@ -22,15 +22,15 @@ The references below place this note within the existing study of Recamán's seq
 
 To the author's knowledge, after review of the sources cited here, the mean-height coordinate representation, the collision-locality theorem, the same-segment \(q=2\) universality theorem, the terminal-height theorem, and the free-fall/local-renewal formulation have not previously appeared in this form. This is a provisional novelty claim, not a claim of exhaustive literature priority; corrections and prior references are welcome.
 
-**Proof status.** The formal statements in Sections 2–6 and 9 are presented as deductive results, except where a data-dependent step is explicitly identified. Their validity is intended to rest on those proofs, not on finite computation.
+**Proof status.** The formal statements in Sections 2–7 and 9 are presented as deductive results, except where a data-dependent step is explicitly identified. Their validity is intended to rest on those proofs, not on finite computation.
 
-**Computational status.** Section 9 also reports gateway audits through 30 million terms. Section 8 reports an exact-integer audit of the first \(10^6\) terms. It is used to check indexing, implementation consistency, and the occurrence of finite patterns. It is not substituted for proof of any theorem.
+**Computational status.** Section 9 also reports gateway audits through 30 million terms. Section 8 reports an exact-integer audit of the first \(10^6\) terms. Appendix A audits the exit conditions for 852655 through \(10^{16}\) terms and gives explicit counterexamples to a general occupied-edge rule. These computations are used to check indexing and investigate finite patterns. It is not substituted for proof of any theorem.
 
-**Open status.** Section 7 gives conditional restrictions on a hypothetical future hit of 852655. Those restrictions do not prove that 852655 occurs, that it is permanently missing, or that Recamán's sequence is a permutation.
+**Open status.** Section 7 gives a conditional reduction and exact vacancy test for a hypothetical future hit of 852655. Those restrictions do not prove that 852655 occurs, that it is permanently missing, or that every nonnegative integer occurs.
 
 No theorem in this preprint has yet been independently peer reviewed or formally verified in a proof assistant.
 
-**December comparisons and revision.** Chardine [8] studies the same signed-step height (his balance \(\beta_n=H_n\)); his collision layer zero is the \(S=1\) case of Theorem 4.1. He uses a high-altitude walk game and a Lean-verified finite search to establish \(\limsup a_n/n^2\le1/14\). That is an upper growth bound, not a coverage or permanent-omission result. This revision relates his collision layers to the mature-hole gateway, incorporates the six-step low-landing recovery reported in [9], and distinguishes the deductive results from the finite audits.
+**December comparisons and revision.** Chardine [8] studies the same signed-step height (his balance \(\beta_n=H_n\)); his collision layer zero is the \(S=1\) case of Theorem 4.1. He uses a high-altitude walk game and a Lean-verified finite search to establish \(\limsup a_n/n^2\le1/14\). That is an upper growth bound, not a coverage or permanent-omission result. This revision relates his collision layers to the mature-hole gateway, incorporates the six-step low-landing recovery reported in [9], and distinguishes the deductive results from the finite audits. The December 7 revision adds Theorem 7.1, Proposition 7.2, and Appendix A.
 
 ## 1. Definition
 
@@ -528,6 +528,37 @@ and hence
 Thus the final low corridor is finite-width in both coordinates. The same-segment \(q=2\) obstruction is algebraically classified by Theorem 5.1; the unresolved mechanism is the family of genuinely cross-segment blockers.
 
 These restrictions **do not prove** that 852655 occurs or that it is permanently missing.
+
+### Theorem 7.1 — A two-hole bound on the terminal approach
+
+Write \(U\) for addition and \(D\) for subtraction. Let \(0<g<h\) with \(h\equiv g\pmod 3\), and put \(M=(h-g)/3-1\). Suppose \(a_K=g\) is a first occurrence, \(h\) has not occurred through \(K\), the first occurrence of \(g+1\) is strictly before \(K-2\), and \(K>h+2M+9\). Then, for some \(0\le m\le M\), the state at \(t=K-2m-3\) has
+\[
+q_t=3,\qquad L_t=P=g+3m,\qquad a_t=3t+P+6,
+\]
+and the move word from \(t\) to \(K\) is \(DD(UD)^mD\). No occupancy assumption on the whole interval \((g,h)\) is needed.
+
+**Proof.** Strip the maximal suffix of complete \(UD\) pairs immediately before the final subtraction. If it contains \(m\) pairs, it starts at \(s=K-1-2m\). Each \(UD\) pair lowers the value by one and advances the index by two. The successive subtraction offers from its low states are \(P,P-3,\ldots,g\), where \(P=g+3m\) and \(a_s=s+P+1\). If \(m>M\), one of the earlier offers would be \(h\). At that point the sequence would have to subtract, since \(h\) is positive and unvisited, contrary to the specified \(U\) move. Thus \(m\le M\).
+
+If the step into \(s\) were \(U\), then at \(J=s-1\) the value would be \(x=P+1<J\). A term below its own index must have been obtained by subtraction, and thus is a first occurrence. When \(m=0\), this contradicts the assumed earlier occurrence of \(g+1\) because \(x=g+1\) and \(J=K-2\). When \(m\ge1\), the two additions immediately after \(J\) and the following proposed subtraction would land at \(x+J=a_{J-1}\); that subtraction is illegal. Hence the step into \(s\) was \(D\). The preceding step was also \(D\), since a preceding \(U\) would extend the stripped suffix by one pair. Reversing these two subtractions yields \(a_t=3t+P+6\) at \(t=s-2\). The index bound ensures \(t>P+6\), so the quotient and landing coordinate are as stated. ∎
+
+### Proposition 7.2 — The last high of an alternating run and its exact vacancy test
+
+In Theorem 7.1, trace the consecutive \(D\) moves immediately preceding \(t\) back to the state \(b\) just after the preceding \(U\). Set \(Q=3+t-b\). Then \(b\) is the last high of a maximal run of complete \(UD\) pairs, and
+\[
+a_b=Qb+P+\binom{Q+1}{2},\qquad
+D^{Q-1}(UD)^mD,\qquad K=b+Q+2m,
+\]
+where the middle expression gives the move word from \(b\) to \(K\). Here \(Q\) is the coefficient determined by the descending word; it is the ordinary quotient at \(b\) when \(P+\binom{Q+1}{2}<b\).
+
+Conversely, suppose \(Q\ge3\), \(m\ge0\), \(P=g+3m\), and the displayed formula for \(a_b\) holds at an index \(b\ge1\). Suppose \(g\) is unvisited and \(g+3,g+6,\ldots,P\) have all occurred by \(b\). Put \(A=b+Q+P\). The indicated word follows and first hits \(g\) if and only if every value in the following set is unvisited through \(b\):
+\[
+\left\{(Q-j)(b+j)+P+\binom{Q-j+1}{2}:1\le j\le Q-2\right\}
+\ \cup\ \bigl([A-m,A]\cap\mathbb Z\bigr).
+\]
+
+**Proof.** Subtracting \(n+1\) from \(qn+P+\binom{q+1}{2}\) gives \((q-1)(n+1)+P+\binom q2\). Reversing this identity along the consecutive subtractions establishes the formula at \(b\). The move into \(b\) is \(U\) and the next two moves are \(DD\), so the \(UD\) pair at \(b\) is the last in that alternating run. The staircase in the test consists of the first \(Q-2\) subtraction targets, all strictly above \(A\); the next subtraction reaches \(A\). The marked offers \(P,P-3,\ldots,g+3\) then force the \(m\) additions, whose upper values all exceed \(A\). The intervening subtractions require exactly \(A-1,\ldots,A-m\), and the last offer is \(g\). This proves sufficiency; necessity follows because each required subtraction must visit a new value. ∎
+
+For \(g=852655\) and \(h=930058\), \(M=25800\), giving 25,801 possible values of \(P\), not a bound on the number of future candidate times. Once the intervening corridor is occupied, the vacancy test applies to every sufficiently late candidate while \(h\) remains missing. It includes descending approaches from above quotient 3. Appendix A gives finite checks and examples, including why inspecting only quotient-3 alternating exits is insufficient.
 
 ## 8. Computational audit
 
@@ -1505,11 +1536,32 @@ For 852655, Corollary 9.12 constrains the lag of a same-segment blocker beginnin
 
 ## 10. Open problems
 
-1. **Global renewal across mean crossings.** Extend Theorem 9.2 from one mean-height segment to an entrance-to-entrance invariant: prove, or disprove, that the intervals and stride-three blocker spines manufactured by one dangerous excursion necessarily regenerate a sufficient blocking configuration before the next one.
+1. **Global renewal across mean crossings.** Extend Theorem 9.2 from one mean-height segment to an entrance-to-entrance invariant: prove, or disprove, that the intervals and stride-three blocker spines manufactured by one dangerous excursion necessarily regenerate a sufficient blocking configuration before the next one. For the target pair, one specific question is whether every eligible alternating exit in Proposition 7.2 has an occupied rung or an occupied point of its required interval. Appendix A shows that a general rule based on one older interval’s lower edge is false.
 2. **Effective escape.** Theorem 2.3 proves that for each fixed \(B\), there is a finite last index \(F(B)\) for which \(a_n\le B\). An explicit bound with \(F(852655)<10^{612}\) would combine with Chaffin's computation to prove that 852655 never appears.
 3. **Cross-segment collision classification.** Classify the non-universal blockers at \(q=2\), especially the observed height-change-zero family.
 4. **Terminal-height values.** Study \(a_{\tau_h}\), where \(\tau_h\) is the final occurrence of height \(h\).
 5. **Coverage.** Determine whether every nonnegative integer occurs.
+
+## Appendix A. Finite exit audit and edge counterexamples
+
+**Target and cutoff.** With \(g=852655\) and \(h=930058\), the open corridor \((g,h)\) first became fully occupied at index \(3\,883\,017\,802\,360\), on the first visit to 852850. Through sequence index \(10^{16}\), neither endpoint appeared. The post-fill census counted the following candidates at quotient 3 with \(L_t\in\{g,g+3,\ldots,h-3\}\), allowing two steps of lookahead within the scan:
+
+| Type of state | Candidates | First failed subtraction |
+|---|---:|---|
+| Low state reached by subtraction from quotient 4, across six alternating blocks | 22,115 | First |
+| High state reached by addition, across two alternating blocks | 10,320 | Second |
+| One state reached by addition outside the audited alternating blocks | 1 | First |
+| Total | 32,436 | None passed both |
+
+Each of the six low-branch episodes is covered by one earlier upper-branch interval in the same mean-height segment. The two second-gate episodes contain 5,160 candidates each but give only **two** distinct older intervals: the first was written on a lower branch and the second on an upper branch. Both sources were three mean-height segments back. This recurrence of the segment gap is a finite observation, not a lemma, and there is no proof here that either source pattern regenerates.
+
+**How the scan was checked.** An interval implementation skips complete \(UD\) blocks with exact integer arithmetic. A second enumerator detects a possible \(DD\) at its intermediate state: if the incoming move was \(D\), the corresponding quotient-3 parameter at the preceding state is \(P=a_n-2n-3\). The second \(D\) of \(DD\) is never a batched \(D\), because a batched \(D\) immediately follows \(U\). The second enumerator gives zero post-fill double subtractions in the target band and agrees with a term-by-term run on all 11 in-band double subtractions through three million terms. A literal audit also checked the descent formula and vacancy conditions on 250 mature first-hit controls, with effective orders 3, 4, and 5. The long scan agrees with 69 published [Chaffin landing checkpoints](https://benchaffin.com/recaman/rec-landings-1e612.txt). It audits entrance conditions; it is not a new occurrence record.
+
+**A general occupied-edge rule fails.** In a separate scan through 100 million terms, 28 controls met the following strict conditions: both same-residue endpoints were still absent at block entrance, the intervening corridor was already filled, one older lower-branch interval covered all tested blocked probes through its lower edge, and the next probe three below that edge was unvisited while the high state was still in the quotient-3 band. The sequence went on to hit the smaller endpoint. For example, take \(g=647172\) and \(h=669114\). The older interval was \([18727222,18730906]\); its last covered probe was \(18727222\), and \(18727219\) was open. At \(t=18078100\), the high state still had \(L_t=649116=g+3\cdot648\). The first hit of \(g\) was at \(18079399\). In this restricted sample, 22 source intervals were from the same segment and six were one segment back; the sample does not prove protection for any larger gap.
+
+A second control comes from the target corridor itself. At index \(3883017801294\), the quotient-4 state with \(L=854443\) is the final high in a quotient-3/4 alternating run. Its descent enters the quotient-3 state at the next index and ultimately hits 852850 at \(3883017802360\), while 930058 is still absent. This illustrates why the higher-order entrances in Proposition 7.2 cannot be omitted.
+
+**Reproduction.** See the [audit instructions](audit-dec-2026/README.txt), [endpoint audit source](audit-dec-2026/exit_audit.cpp), [full candidate census source](audit-dec-2026/inheritance_census.cpp), and [edge-control results](audit-dec-2026/edge_summary.txt).
 
 ## References
 
